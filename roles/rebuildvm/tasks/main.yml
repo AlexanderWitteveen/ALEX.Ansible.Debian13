@@ -1,14 +1,17 @@
 ---
 
-- ansible.builtin.include_role:
-    name: alex.vyos.registerclient
+# - ansible.builtin.include_role:
+#     name: alex.vyos.registerclient
 
-- ansible.builtin.include_role:
-    name: alex.zabbix.registerclient
-  when: not (prop_iszabbixserver | default(false))
+# - ansible.builtin.include_role:
+#     name: alex.zabbix.registerclient
+#   when: not (prop_iszabbixserver | default(false))
 
-- ansible.builtin.include_role:
-    name: alex.proxmox.rebuildvm
+# - ansible.builtin.include_role:
+#     name: alex.proxmox.rebuildvm
 
 - ansible.builtin.include_role: # configureos
-    name: alex.debian13.configureos
+    name: alex.debian13.configurefixedip
+
+# - ansible.builtin.include_role: # configureos
+#     name: alex.debian13.configureos

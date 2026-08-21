@@ -1,82 +1,27 @@
 ---
 
-- ansible.builtin.include_role: # knownoshost
+- ansible.builtin.include_role:
     name: alex.base.knownoshost
 
-- name: First logon
-  shell: |
-    {{ role_path }}/scripts/first.logon.sh "{{ prop_host.ipaddress }}" "{{ prop_admin_password }}"
-    if [[ "$?" != "0" ]]; then
-      echo "Error executing script" 
-    fi
-  args:
-    executable: /bin/bash
-  register: expectresult
-  changed_when: '"Changed" in expectresult.stdout'
-  failed_when: '("Error" in expectresult.stdout) or ("Host key verification failed." in expectresult.stdout)'
-  connection: local
-  become: false
+- ansible.builtin.include_role:
+    name: alex.debian13.configurebasefirstlogon
 
-- ansible.builtin.include_role: # knownoshost
+- ansible.builtin.include_role:
     name: alex.base.knownoshost
 
-- name: Add User
-  shell: |
-    {{ role_path }}/scripts/add.user.sh "{{ prop_host.ipaddress }}" "{{ prop_admin_username }}" "{{ prop_admin_password }}"
-    if [[ "$?" != "0" ]]; then
-      echo "Error executing script" 
-    fi
-  args:
-    executable: /bin/bash
-  register: result
-  changed_when: '"Changed" in result.stdout'
-  failed_when: '("Error" in result.stdout) or ("Host key verification failed." in result.stdout)'
-  connection: local
-  become: false
+- ansible.builtin.include_role:
+    name: alex.debian13.configurebaseadduser
 
-- name: Ensure autologon
-  shell: |
-    {{ role_path }}/scripts/auto.logon.sh "{{ prop_host.ipaddress }}" "{{ prop_admin_username }}" "{{ prop_admin_password }}" "{{ prop_local_user_ssh_key }}" "{{ prop_local_user_ssh_pub }}"
-    if [[ "$?" != "0" ]]; then
-      echo "Error executing script" 
-    fi
-  args:
-    executable: /bin/bash
-  register: expectresult
-  changed_when: '"Changed" in expectresult.stdout'
-  failed_when: '"Error" in expectresult.stdout'
-  connection: local
-  become: false
+- ansible.builtin.include_role:
+    name: alex.debian13.configurebaseautologon
 
-- name: Set sudo for user
-  shell: |
-    {{ role_path }}/scripts/sudo.user.sh "{{ prop_host.ipaddress }}" "{{ prop_admin_username }}" "{{ prop_admin_password }}"
-    if [[ "$?" != "0" ]]; then
-      echo "Error executing script" 
-    fi
-  args:
-    executable: /bin/bash
-  register: expectresult
-  changed_when: '"Changed" in expectresult.stdout'
-  failed_when: '"Error" in expectresult.stdout'
-  connection: local
-  become: false
+- ansible.builtin.include_role:
+    name: alex.debian13.configurebasesudouser
 
-- name: Remote install python3
-  shell: |
-    {{ role_path }}/scripts/remote.install.python3.sh "{{ prop_host.ipaddress }}" "{{ prop_admin_username }}" "{{ prop_basename }}"
-    if [[ "$?" != "0" ]]; then
-      echo "Error executing script" 
-    fi
-  args:
-    executable: /bin/bash
-  register: expectresult
-  changed_when: '"Changed" in expectresult.stdout'
-  failed_when: '"Error" in expectresult.stdout'
-  connection: local
-  become: false
+- ansible.builtin.include_role:
+    name: alex.debian13.configurebaseinstallpython
 
-- ansible.builtin.include_role: # config bashrc
+- ansible.builtin.include_role:
     name: alex.debian13.configbash
 
 - name: install setup tools for venv

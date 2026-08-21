@@ -20,7 +20,7 @@ expect {
         expect {
             "root" {}
 
-            "Password" {
+            "Password*" {
                 send -- "$password\r"
                 expect "root"
             }
